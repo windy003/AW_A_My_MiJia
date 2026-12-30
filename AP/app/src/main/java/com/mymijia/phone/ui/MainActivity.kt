@@ -20,6 +20,7 @@ import com.mymijia.phone.databinding.ActivityMainBinding
 import com.mymijia.phone.databinding.ViewDevicesBinding
 import com.mymijia.phone.databinding.ViewLoginBinding
 import com.mymijia.phone.model.HomeDevice
+import com.mymijia.phone.tile.BulbTileService
 import java.net.SocketTimeoutException
 import java.util.concurrent.TimeoutException
 import kotlinx.coroutines.Job
@@ -114,6 +115,7 @@ class MainActivity : AppCompatActivity() {
 
                 result.onSuccess { user ->
                     app.sessionStore.write(user)
+                    BulbTileService.requestRefresh(this@MainActivity)
                     showDevices()
                     loadDevices()
                     return@launch
@@ -238,6 +240,7 @@ class MainActivity : AppCompatActivity() {
                 if (match != null) {
                     val bound = app.manager.bind(match).getOrNull()
                     if (bound != null) {
+                        BulbTileService.requestRefresh(this@MainActivity)
                         if (isFinishing || isDestroyed) return@launch
                         adapter?.submit(
                             BulbMatcher.sortForDisplay(devices),
@@ -261,6 +264,7 @@ class MainActivity : AppCompatActivity() {
             val result = app.manager.refreshPower()
             if (isFinishing || isDestroyed) return@launch
             result.onSuccess {
+                BulbTileService.requestRefresh(this@MainActivity)
                 if (!toggling) updateBoundCard()
             }.onFailure { error ->
                 if (error is NotLoggedInException || error.isAuthFailure()) {
@@ -278,6 +282,7 @@ class MainActivity : AppCompatActivity() {
             val result = app.manager.bind(device)
             if (isFinishing || isDestroyed) return@launch
             result.onSuccess { bound ->
+                BulbTileService.requestRefresh(this@MainActivity)
                 adapter?.submit(BulbMatcher.sortForDisplay(devices), bound.device.did)
                 updateBoundCard()
                 Toast.makeText(
@@ -305,6 +310,7 @@ class MainActivity : AppCompatActivity() {
             toggling = false
             if (isFinishing || isDestroyed) return@launch
             result.onSuccess { on ->
+                BulbTileService.requestRefresh(this@MainActivity)
                 updateBoundCard()
                 val name = app.manager.binding()?.name?.takeIf { it.isNotBlank() }
                     ?: getString(R.string.tile_label)
@@ -371,6 +377,7 @@ class MainActivity : AppCompatActivity() {
     private fun handleAuthExpired() {
         app.repository.close()
         app.sessionStore.clear()
+        BulbTileService.requestRefresh(this)
         devices = emptyList()
         toggling = false
         showLogin()
@@ -415,6 +422,7 @@ class MainActivity : AppCompatActivity() {
             .setMessage(R.string.logout_confirm)
             .setPositiveButton(R.string.action_logout) { _, _ ->
                 app.manager.logout()
+                BulbTileService.requestRefresh(this)
                 devices = emptyList()
                 adapter = null
                 showLogin()

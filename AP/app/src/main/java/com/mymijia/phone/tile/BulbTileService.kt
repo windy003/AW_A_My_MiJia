@@ -1,6 +1,8 @@
 package com.mymijia.phone.tile
 
 import android.app.PendingIntent
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
 import android.os.Build
@@ -187,5 +189,21 @@ class BulbTileService : TileService() {
 
     private fun toast(text: String) {
         Toast.makeText(applicationContext, text, Toast.LENGTH_SHORT).show()
+    }
+
+    companion object {
+        /**
+         * Asks the system to rebind the tile right away so onStartListening()
+         * picks up a new login / binding / state even before the shade opens.
+         */
+        fun requestRefresh(context: Context) {
+            runCatching {
+                val appContext = context.applicationContext
+                TileService.requestListeningState(
+                    appContext,
+                    ComponentName(appContext, BulbTileService::class.java),
+                )
+            }
+        }
     }
 }
