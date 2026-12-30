@@ -1,14 +1,13 @@
-*.iml
-.gradle
-/local.properties
-/.idea
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-.kotlin
-app/build/
-miot/build
+AW/build/
+AW/.gradle/
+AW/.idea/
+AW/.kotlin/
+AW/APP/build/
+AW/miot/build/
 
+AP/build/
+AP/.gradle/
+AP/.idea/
+AP/.kotlin/
+AP/APP/build/
+AP/miot/build/

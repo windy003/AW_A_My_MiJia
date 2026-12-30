@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">米家磁贴开关</string>
+    <string name="tile_label">融富府灯泡</string>
+
+    <string name="login_title">扫码登录米家</string>
+    <string name="login_generating">正在生成二维码…</string>
+    <string name="login_waiting">等待扫码…</string>
+    <string name="login_scan_hint">用米家 App 扫一扫登录；同一台手机可先截图，再到米家 App → 扫一扫 → 相册中选择</string>
+    <string name="login_refresh_qr">刷新二维码</string>
+    <string name="login_qr_failed">二维码生成失败，请重试</string>
+
+    <string name="control_title">融富府灯泡 · 磁贴开关</string>
+    <string name="not_bound_title">未绑定设备</string>
+    <string name="not_bound_state">请从下方列表选择要控制的灯</string>
+    <string name="devices_title">选择要控制的灯（点击绑定）</string>
+    <string name="device_bound_badge">已绑定</string>
+    <string name="device_offline">离线</string>
+    <string name="tile_tip">添加磁贴：下拉通知栏 → 点击编辑（铅笔）→ 把「融富府灯泡」拖到常用磁贴。之后点磁贴即可开关灯。</string>
+
+    <string name="state_on">已开启</string>
+    <string name="state_off">已关闭</string>
+    <string name="state_unknown">状态未知</string>
+    <string name="state_toggling">正在切换…</string>
+    <string name="state_loading">正在读取状态…</string>
+    <string name="action_turn_on">开灯</string>
+    <string name="action_turn_off">关灯</string>
+    <string name="action_toggle">切换</string>
+
+    <string name="toast_bound">已绑定：%1$s</string>
+    <string name="toast_state">%1$s：%2$s</string>
+
+    <string name="tile_sub_login">点击登录</string>
+    <string name="tile_sub_unbound">点击选择设备</string>
+    <string name="tile_sub_tap">点击开关</string>
+    <string name="tile_sub_toggling">正在切换…</string>
+
+    <string name="loading_devices">正在加载设备…</string>
+    <string name="retry">重试</string>
+    <string name="no_devices">没有找到融富府灯泡</string>
+    <string name="all_homes_failed">部分家庭加载失败，设备列表可能不完整</string>
+
+    <string name="action_refresh">刷新</string>
+    <string name="action_logout">退出登录</string>
+    <string name="logout_confirm">确定退出当前小米账号？绑定信息也会清除。</string>
+
+    <string name="error_network">网络连接失败，请检查手机网络</string>
+    <string name="error_need_verification">需要在手机上完成安全验证后再登录</string>
+    <string name="error_login_expired">登录已失效，请打开应用重新登录</string>
+    <string name="error_not_bound">还没有绑定灯泡，请打开应用选择设备</string>
+    <string name="error_business">米家返回错误（%1$d）</string>
+    <string name="error_unknown">操作失败，请重试</string>
+</resources>
